@@ -4,9 +4,11 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 
 W = H = 1024
-BG = (26, 15, 5)
-PANEL = (43, 26, 10)
-PANEL2 = (54, 33, 12)
+BG = (206, 150, 78)
+PANEL = (250, 232, 196)
+PANEL2 = (255, 242, 214)
+INK = (42, 25, 8)
+DARKAMBER = (146, 84, 10)
 AMBER = (245, 176, 65)
 AMBER2 = (255, 205, 110)
 CREAM = (255, 240, 214)
@@ -189,30 +191,30 @@ def main():
         x = 14 + i * 336
         d.rounded_rectangle([x, 98, x + 324, 306], 10, fill=PANEL2, outline=AMBER, width=2)
         badge(d, x + 12, 110, num)
-        d.text((x + 50, 114), kick, font=font(13, True), fill=AMBER2)
-        y = text_block(d, (x + 14, 146), head, font(25, True), CREAM, 296, 29, 2)
-        text_block(d, (x + 14, 200), body, font(13.5), CREAM, 296, 17, 3)
+        d.text((x + 50, 114), kick, font=font(13, True), fill=DARKAMBER)
+        y = text_block(d, (x + 14, 146), head, font(25, True), INK, 296, 29, 2)
+        text_block(d, (x + 14, 200), body, font(13.5), INK, 296, 17, 3)
         scene_strip(d, [x + 14, 254, x + 310, 286], kind)
-        d.text((x + 14, 290), src, font=font(11, True), fill=MUTED)
+        d.text((x + 14, 290), src, font=font(11, True), fill=DARKAMBER)
 
     for i, (num, kick, head, body, src) in enumerate(SCENES):
         col, row = i % 5, i // 5
         x, y = 14 + col * 202, 316 + row * 158
         d.rounded_rectangle([x, y, x + 194, y + 148], 9, fill=PANEL, outline=LINE, width=1)
         badge(d, x + 8, y + 8, num, fill=(176, 96, 20) if num % 2 else RED)
-        d.text((x + 44, y + 13), kick, font=font(10, True), fill=AMBER2)
-        yy = text_block(d, (x + 10, y + 44), head, font(16, True), CREAM, 176, 19, 2)
-        text_block(d, (x + 10, y + 82), body, font(11), (240, 220, 190), 176, 13.5, 3)
-        d.text((x + 10, y + 128), src, font=font(9.5, True), fill=MUTED)
+        d.text((x + 44, y + 13), kick, font=font(10, True), fill=DARKAMBER)
+        yy = text_block(d, (x + 10, y + 44), head, font(16, True), INK, 176, 19, 2)
+        text_block(d, (x + 10, y + 82), body, font(11), INK, 176, 13.5, 3)
+        d.text((x + 10, y + 128), src, font=font(9.5, True), fill=DARKAMBER)
 
-    d.rounded_rectangle([14, 640, 1010, 738], 10, fill=(36, 21, 8), outline=LINE, width=1)
-    d.text((26, 648), "ALSO FRIDAY — 19 MORE STORIES (14–32)", font=font(15, True), fill=AMBER2)
+    d.rounded_rectangle([14, 638, 1010, 744], 10, fill=(36, 21, 8), outline=LINE, width=1)
+    d.text((26, 644), "ALSO FRIDAY — 19 MORE STORIES (14–32)", font=font(15, True), fill=AMBER2)
     for i, item in enumerate(ALSO):
         col, row = i % 3, i // 3
-        x, y = 26 + col * 332, 674 + row * 13
+        x, y = 26 + col * 332, 666 + row * 11.5
         d.text((x, y), f"{14 + i}. {item}", font=font(10.5), fill=CREAM)
 
-    draw_map(d, [14, 746, 1010, 946])
+    draw_map(d, [14, 750, 1010, 946])
 
     d.rounded_rectangle([14, 954, 1010, 1012], 8, fill=(58, 34, 8), outline=AMBER, width=1)
     d.text((24, 960), "DATE CHECK — Thu 3 Dec, NOT Friday news: González back in Venezuela · Carney: Canada to miss 2030 target · Kyiv mall attack killed 4",
